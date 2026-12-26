@@ -31,4 +31,6 @@ In progress. See [PLAN.md](PLAN.md).
 
 ## Credits
 
+Match data comes from [Leaguepedia](https://lol.fandom.com) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), and champion names from Riot's Data Dragon. See [src/data](src/data/README.md) for what we changed.
+
 The code is MIT licensed. Ready Check isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

@@ -2,7 +2,7 @@
 
 - [x] 1. Read the official rules, Submission Specifics and the GRID docs. Write CLAUDE.md and this plan.
 - [x] 2. Rule engine with tests: picks, bans, backups, "opponent took this", candidate swaps, practice list.
-- [ ] 3. Public data: Leaguepedia series (100 or more), opponent habits by game number, champion list from Data Dragon.
+- [x] 3. Public data: Leaguepedia series (100 or more), opponent habits by game number, champion list from Data Dragon.
 - [x] 4. Coach board on the sample series, with weak-spot flags.
 - [ ] 5. Player check-in on a phone, built with Junie, and the small server behind it.
 - [ ] 6. Opponent habits on the board. AI brief only if there is time.

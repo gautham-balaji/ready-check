@@ -28,7 +28,8 @@ STL_DATA_DIR=../stl-hackathon-2026-grid-starter npm test    # also replays real 
 
 - `src/rules/` is the engine. Plain functions with no framework, so the browser and the server run the same code.
 - `src/web/` is the coach board.
-- `src/data/` is the made-up sample series and the champion list.
+- `src/habits/` counts what an opponent picked and banned in past public series.
+- `src/data/` is the made-up sample series, the champion list and the public match data. `node tools/fetch-public.ts` rebuilds the last two.
 - `tools/` holds local analysis scripts. They read GRID data and print totals only.
 
 ## Rules of the game
@@ -47,6 +48,7 @@ Breaking these can disqualify the entry.
 - Before every commit, read the staged file list. Don't use `git add -A` when data might be around.
 - Never send GRID data to the Gemini free tier. Its terms let Google use inputs to improve products.
 - Sample ratings are invented. Label them on every screen, and never attach one to a real player's name.
+- Leaguepedia data is CC BY-SA 3.0. Keep its credit and licence link wherever the data is shown.
 - No Riot artwork and no Cloud9, Riot or JetBrains logos. Keep the "isn't endorsed by Riot Games" text.
 
 ## Commits
