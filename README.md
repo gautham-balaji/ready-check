@@ -1,0 +1,34 @@
+# Ready Check
+
+**Will this draft plan hold?** Ready Check tests a Fearless Draft series plan against what your own players say they are ready to play.
+
+In Fearless Draft, a champion picked by either team is gone for the rest of the series. Coaches plan five games ahead, and the plan can break in two ways that match history doesn't show: a player isn't ready for a champion they've been given, or the opponent takes one and the backup was needed later.
+
+## What it does
+
+- Shows a best-of-five plan as one board, with a pick and a backup for every role in every game.
+- Marks each slot that is shaky or broken, and says why in one sentence.
+- Tests "the opponent took this" and shows every later game that changes.
+- Offers candidate swaps: champions the player rated ready, tested against the whole series so no other game gets worse.
+- Turns the plan into a short practice list for each player.
+
+The sample series, its opponent and all of its ratings are made up.
+
+## Run it
+
+Needs Node.js 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Tests: `npm test`. If you have the official GRID starter data next to this folder, the tests also replay every real League of Legends series through the engine. That data is licensed for the hackathon only and is never included here.
+
+## Status
+
+In progress. See [PLAN.md](PLAN.md).
+
+## Credits
+
+The code is MIT licensed. Ready Check isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
