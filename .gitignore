@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.wrangler/
+.venv/
+__pycache__/
+.env
+.env.*
+.dev.vars
+!.env.example
+
+# GRID hackathon data: licensed, must never be committed or uploaded
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+local/
+
+# Raw public downloads, rebuilt by tools/
+tools/raw/
