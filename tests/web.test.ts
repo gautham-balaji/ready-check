@@ -5,8 +5,8 @@ import { ROLES, candidateSwaps, changedSlots, evaluate } from "../src/rules";
 import { reduce, type State } from "../src/web/state";
 import { change, headline } from "../src/web/words";
 
-const start: State = { now: { series: sampleSeries, did: null }, past: [], ratings: sampleRatings };
-const check = (s: State) => evaluate(s.now.series, s.ratings);
+const start: State = { now: { series: sampleSeries, did: null }, past: [] };
+const check = (s: State) => evaluate(s.now.series, sampleRatings);
 
 describe("the sample series", () => {
   it("uses only champion names the board accepts", () => {

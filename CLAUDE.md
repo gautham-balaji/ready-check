@@ -18,7 +18,7 @@ Out of scope: win prediction, pick prediction, an AI opponent, VALORANT, account
 
 ```
 npm install
-npm run dev          # the board at http://localhost:5173
+npm run dev          # the site and its server at http://localhost:5173
 npm test             # all tests
 npm run build        # type check and build
 STL_DATA_DIR=../stl-hackathon-2026-grid-starter npm test    # also replays real GRID series
@@ -27,7 +27,9 @@ STL_DATA_DIR=../stl-hackathon-2026-grid-starter npm test    # also replays real 
 ## Where things are
 
 - `src/rules/` is the engine. Plain functions with no framework, so the browser and the server run the same code.
-- `src/web/` is the coach board.
+- `src/web/` is the coach board, and the player's form at `/checkin`. Junie builds the form from `docs/JUNIE_CHECKIN.md`.
+- `src/checkin/api.ts` describes every message between the pages and the server.
+- `src/server/` is the server: a Cloudflare Worker with a D1 database, set up in `cloudflare.config.ts`.
 - `src/habits/` counts what an opponent picked and banned in past public series.
 - `src/data/` is the made-up sample series, the champion list and the public match data. `node tools/fetch-public.ts` rebuilds the last two.
 - `tools/` holds local analysis scripts. They read GRID data and print totals only.
@@ -50,6 +52,12 @@ Breaking these can disqualify the entry.
 - Sample ratings are invented. Label them on every screen, and never attach one to a real player's name.
 - Leaguepedia data is CC BY-SA 3.0. Keep its credit and licence link wherever the data is shown.
 - No Riot artwork and no Cloud9, Riot or JetBrains logos. Keep the "isn't endorsed by Riot Games" text.
+
+## Private links
+
+- A link's secret part sits after the `#`, so browsers never send it in an address. Pages pass it to the server in a header.
+- The database stores only hashes of the secrets. The token alone decides whose answers are read or changed. Never take a role from the request.
+- Players' answers go to their coach only. Don't log them.
 
 ## Commits
 

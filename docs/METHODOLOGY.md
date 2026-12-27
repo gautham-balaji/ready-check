@@ -30,6 +30,10 @@ TODO: describe the levels, the backup rule and the swap test once the check-in i
 
 - The same check runs on the 153 public series in this repository: 4,530 picks in 453 games, each one checked from its own team's side.
 
+## How we know answers stay private
+
+`tests/server.test.ts` runs the real server code on a local copy of the database. It checks that one player's link never shows or changes another player's ratings, even when the request names the other role, that it doesn't open the coach's board, and that the database holds nothing that would open a link.
+
 ## What the opponent tends to do
 
 The opponent data is public. It covers 153 series and 453 games from the 2026 LCS and the 2026 international events, taken from Leaguepedia on Dec 26, 2026. Best-of-one games are left out, because Fearless Draft needs a series.

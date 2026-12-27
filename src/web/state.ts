@@ -1,4 +1,4 @@
-import { withPick, type Game, type Ratings, type Role, type Series } from "../rules";
+import { withPick, type Game, type Role, type Series } from "../rules";
 
 export interface Entry {
   series: Series;
@@ -9,7 +9,6 @@ export interface Entry {
 export interface State {
   now: Entry;
   past: Entry[];
-  ratings: Ratings;
 }
 
 export type Action =
@@ -28,7 +27,6 @@ const editGame = (series: Series, index: number, edit: (game: Game) => Game): Se
 export function reduce(state: State, action: Action): State {
   const { series } = state.now;
   const next = (changed: Series, did: string): State => ({
-    ...state,
     now: { series: changed, did },
     past: [...state.past, state.now],
   });
@@ -64,9 +62,9 @@ export function reduce(state: State, action: Action): State {
       );
     case "undo": {
       const last = state.past.at(-1);
-      return last ? { ...state, now: last, past: state.past.slice(0, -1) } : state;
+      return last ? { now: last, past: state.past.slice(0, -1) } : state;
     }
     case "reset":
-      return { ...state, now: { series: action.series, did: null }, past: [] };
+      return { now: { series: action.series, did: null }, past: [] };
   }
 }

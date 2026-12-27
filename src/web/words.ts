@@ -1,4 +1,4 @@
-import type { ChampionState, Role, SlotReport } from "../rules";
+import { ROLES, type ChampionState, type Role, type SlotReport } from "../rules";
 
 export const roleName: Record<Role, string> = {
   top: "Top",
@@ -13,6 +13,14 @@ export const gameName = (index: number) => `Game ${index + 1}`;
 export function list(items: string[]): string {
   if (items.length < 2) return items.join("");
   return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
+}
+
+/** Says which ratings are made up, on every screen that uses them. */
+export function sampleNote(answered: Role[]): string {
+  if (!answered.length) return "Sample plan and sample ratings, made up for this demo";
+  if (answered.length === ROLES.length) return "Sample plan, rated through the players' links";
+  const who = list(answered.map((role) => roleName[role].toLowerCase()));
+  return `Sample plan. Ratings are made up, except for ${who}`;
 }
 
 /** One plain sentence on where a champion stands in this slot. */

@@ -107,7 +107,8 @@ button {
 .actions button,
 .swaps button,
 .field button,
-.taken button {
+.taken button,
+.link button {
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -122,7 +123,8 @@ button {
 .actions button:hover,
 .swaps button:hover,
 .field button:hover,
-.taken button:hover {
+.taken button:hover,
+.link button:hover {
   border-color: var(--accent);
 }
 
@@ -134,6 +136,16 @@ button {
 
 .actions .primary:hover {
   background: var(--accent-dark);
+}
+
+.actions .primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
 
 .work {
@@ -353,15 +365,24 @@ table {
   gap: 12px;
 }
 
-/* Practice list */
+/* Players' links and practice list */
+.ask,
 .practice {
   margin-top: 56px;
 }
 
+.ask > p {
+  max-width: 65ch;
+  margin-top: 8px;
+}
+
+.ask table,
 .practice table {
   margin-top: 12px;
 }
 
+.ask th,
+.ask td,
 .practice th,
 .practice td {
   padding: 12px 24px 12px 0;
@@ -369,6 +390,7 @@ table {
   vertical-align: top;
 }
 
+.ask thead th,
 .practice thead th {
   border-top: 0;
   padding-block: 4px;
@@ -376,8 +398,21 @@ table {
   color: var(--soft);
 }
 
+.ask th:first-child,
 .practice th:first-child {
   width: 112px;
+}
+
+.ask td,
+.ask tbody th {
+  vertical-align: middle;
+}
+
+.link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
 }
 
 .practice ul {
@@ -424,8 +459,18 @@ footer {
   .swaps button,
   .field button,
   .field input,
-  .taken button {
+  .taken button,
+  .link button {
     min-height: 44px;
+  }
+
+  .ask th,
+  .ask td {
+    padding-right: 12px;
+  }
+
+  .ask th:first-child {
+    width: 76px;
   }
 }
 

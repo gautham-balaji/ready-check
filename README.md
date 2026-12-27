@@ -10,9 +10,10 @@ In Fearless Draft, a champion picked by either team is gone for the rest of the 
 - Marks each slot that is shaky or broken, and says why in one sentence.
 - Tests "the opponent took this" and shows every later game that changes.
 - Offers candidate swaps: champions the player rated ready, tested against the whole series so no other game gets worse.
+- Gives each player a private link to rate their own champions. The coach sees every answer, and players can't see each other's.
 - Turns the plan into a short practice list for each player.
 
-The sample series, its opponent and all of its ratings are made up.
+The sample series, its opponent and its ratings are made up. A real answer replaces the made-up ratings for that player.
 
 ## Run it
 
@@ -22,6 +23,8 @@ Needs Node.js 22 or newer.
 npm install
 npm run dev
 ```
+
+This starts the site and a local copy of its server and database. You don't need an account.
 
 Tests: `npm test`. If you have the official GRID starter data next to this folder, the tests also replay every real League of Legends series through the engine. That data is licensed for the hackathon only and is never included here.
 

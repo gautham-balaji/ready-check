@@ -1,11 +1,17 @@
 import "@fontsource-variable/archivo";
-import { StrictMode } from "react";
+import { StrictMode, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "./App";
 import "./style.css";
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Secret tokens sit after the # because browsers never send that part to a server.
+const token = location.hash.slice(1);
+
+const page: Promise<ReactNode> =
+  location.pathname === "/checkin"
+    ? import("./CheckIn").then(({ CheckIn }) => <CheckIn token={token} />)
+    : import("./App").then(({ App }) => <App />);
+
+page.then((content) => createRoot(document.getElementById("root")!).render(<StrictMode>{content}</StrictMode>));
+
+// Pasting another link into the same tab only changes the part after the #.
+addEventListener("hashchange", () => location.reload());
