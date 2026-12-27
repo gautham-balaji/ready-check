@@ -4,6 +4,8 @@
 
 In Fearless Draft, a champion picked by either team is gone for the rest of the series. Coaches plan five games ahead, and the plan can break in two ways that match history doesn't show: a player isn't ready for a champion they've been given, or the opponent takes one and the backup was needed later.
 
+**Try it:** https://ready-check.gautham-balaji.workers.dev
+
 ## What it does
 
 - Shows a best-of-five plan as one board, with a pick and a backup for every role in every game.

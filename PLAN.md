@@ -8,7 +8,9 @@
   - [x] The server behind it, and the links on the coach's board
   - [x] The form, built with Junie from `docs/JUNIE_CHECKIN.md`
 - [x] 6. Opponent habits on the board. (AI brief only if there is time.)
-- [ ] 7. Deploy, then test the coach link and one player link on a real phone.
+- [ ] 7. Deploy and test.
+  - [x] Put it online and test both links in a browser: https://ready-check.gautham-balaji.workers.dev
+  - [ ] Test the coach link and one player link on a real phone
 - [ ] 8. README, methodology, JetBrains write-up, submission text, video under 3 minutes.
 
 ## Test groups
