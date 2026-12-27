@@ -22,6 +22,8 @@ export interface Threat extends Count {
   game: number;
   role: Role;
   backup: boolean;
+  /** The earlier game in which the opponent picked it most often, counted from 0. */
+  usually: number;
 }
 
 /** With fewer series than this, a share says more about luck than about the team. */
@@ -74,7 +76,7 @@ export function pickedBefore(champion: string, game: number, series: readonly Pu
 
 /**
  * Champions our plan is saving for a later game that this opponent tends to
- * pick earlier, most often first. These are the ones worth testing with
+ * pick earlier, most often first and each champion once. These are the ones worth testing with
  * "opponent took this". Games the opponent rarely reached are left out.
  */
 export function threats(
@@ -84,15 +86,34 @@ export function threats(
   minSeries = MIN_SERIES,
 ): Threat[] {
   const series = seriesOf(opponent, all);
-  return plan.games
-    .flatMap((game, index) =>
-      ROLES.flatMap((role) => {
-        const { pick, backup } = game.plan[role];
-        return [pick, backup].flatMap((champion, i): Threat[] =>
-          champion ? [{ ...pickedBefore(champion, index, series), game: index, role, backup: i === 1 }] : [],
-        );
-      }),
-    )
-    .filter((threat) => threat.times > 0 && threat.outOf >= minSeries)
-    .sort((a, b) => b.times / b.outOf - a.times / a.outOf || b.outOf - a.outOf || a.game - b.game);
+  const found = plan.games.flatMap((game, index) =>
+    ROLES.flatMap((role) => {
+      const { pick, backup } = game.plan[role];
+      return [pick, backup].flatMap((champion, i): Threat[] => {
+        if (!champion) return [];
+        const count = pickedBefore(champion, index, series);
+        if (count.times === 0 || count.outOf < minSeries) return [];
+        return [{ ...count, game: index, role, backup: i === 1, usually: usualGame(champion, index, series) }];
+      });
+    }),
+  );
+  found.sort((a, b) => b.times / b.outOf - a.times / a.outOf || b.outOf - a.outOf || a.game - b.game);
+  return found.filter((threat, i) => found.findIndex((t) => t.champion === threat.champion) === i);
+}
+
+function usualGame(champion: string, before: number, series: readonly PublicSide[][]): number {
+  const times = Array.from(
+    { length: before },
+    (_, game) => series.filter((games) => games.length > before && games[game]!.picks.includes(champion)).length,
+  );
+  return times.indexOf(Math.max(...times));
+}
+
+/** Teams with enough series to say something about, apart from our own. */
+export function opponents(us: string, all: readonly PublicSeries[], minSeries = MIN_SERIES): string[] {
+  const played = Map.groupBy(all.flatMap((s) => s.teams), (team) => team);
+  return [...played]
+    .filter(([team, times]) => team !== us && times.length >= minSeries)
+    .map(([team]) => team)
+    .sort((a, b) => a.localeCompare(b));
 }

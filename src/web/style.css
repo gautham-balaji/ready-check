@@ -108,7 +108,8 @@ button {
 .swaps button,
 .field button,
 .taken button,
-.link button {
+.link button,
+.opponent li button {
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -124,7 +125,8 @@ button {
 .swaps button:hover,
 .field button:hover,
 .taken button:hover,
-.link button:hover {
+.link button:hover,
+.opponent li button:hover {
   border-color: var(--accent);
 }
 
@@ -365,7 +367,75 @@ table {
   gap: 12px;
 }
 
-/* Players' links and practice list */
+/* Opponent */
+.opponent > p {
+  max-width: 65ch;
+  margin-top: 12px;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-weight: 550;
+}
+
+.team select {
+  height: 44px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid oklch(0.68 0.02 var(--hue));
+  border-radius: 8px;
+  background: var(--surface);
+  font: inherit;
+  color: inherit;
+}
+
+.opponent ul {
+  padding: 0;
+  list-style: none;
+}
+
+.opponent > ul {
+  max-width: 720px;
+  margin-top: 8px;
+}
+
+.opponent > ul li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.opponent li .none,
+.opponent th .none {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.opponent li > .none {
+  white-space: nowrap;
+}
+
+.opponent details {
+  margin-top: 12px;
+}
+
+.opponent summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Players' links, practice list and opponent table */
+.opponent,
 .ask,
 .practice {
   margin-top: 56px;
@@ -381,6 +451,8 @@ table {
   margin-top: 12px;
 }
 
+.opponent th,
+.opponent td,
 .ask th,
 .ask td,
 .practice th,
@@ -390,6 +462,7 @@ table {
   vertical-align: top;
 }
 
+.opponent thead th,
 .ask thead th,
 .practice thead th {
   border-top: 0;
@@ -398,6 +471,7 @@ table {
   color: var(--soft);
 }
 
+.opponent th:first-child,
 .ask th:first-child,
 .practice th:first-child {
   width: 112px;
@@ -460,7 +534,8 @@ footer {
   .field button,
   .field input,
   .taken button,
-  .link button {
+  .link button,
+  .opponent li button {
     min-height: 44px;
   }
 

@@ -40,6 +40,6 @@ The opponent data is public. It covers 153 series and 453 games from the 2026 LC
 
 We only count. For each game number we show what a team picked and banned, and out of how many series. For a champion that the plan saves for a later game, we count the series that reached that game in which the opponent had already picked it.
 
-**Limits.** Late games are rare: Team Liquid played 33 of these series, but only 5 reached Game 4 and 1 reached Game 5. We leave a game out when the opponent reached it in fewer than five series. The counts span a whole year of patches and roster changes, so they show habits and don't predict a draft.
+**Limits.** Late games are rare: Team Liquid played 33 of these series, but only 5 reached Game 4 and 1 reached Game 5. We leave a game out when the opponent reached it in fewer than five series, and we leave out a champion that it picked early only once. The counts span a whole year of patches and roster changes, so they show habits and don't predict a draft.
 
 As a check, we compared the 94 LCS series with the official GRID data on our own machine. 67 of them are in both sources, and all 188 of their games match: the same ten champions, split between the teams the same way, with the same game number. The other 27, all from the summer split, aren't in the GRID starter set, so we couldn't check them.

@@ -3,6 +3,7 @@ import { sampleRatings, sampleSeries } from "../data/sample";
 import { ROLES, changedSlots, evaluate, practiceList, type Game, type Ratings, type Role } from "../rules";
 import { AskPlayers } from "./AskPlayers";
 import { Board } from "./Board";
+import { Opponent } from "./Opponent";
 import { Practice } from "./Practice";
 import { RiotNotice } from "./RiotNotice";
 import { SlotPanel } from "./SlotPanel";
@@ -81,6 +82,8 @@ export function App() {
           />
           <SlotPanel series={series} ratings={ratings} slot={slot} dispatch={dispatch} />
         </div>
+
+        <Opponent series={series} dispatch={dispatch} />
 
         <AskPlayers checkIns={checkIns} problem={problem} busy={busy} onStart={start} />
 

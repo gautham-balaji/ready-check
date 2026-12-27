@@ -9,6 +9,7 @@ In Fearless Draft, a champion picked by either team is gone for the rest of the 
 - Shows a best-of-five plan as one board, with a pick and a backup for every role in every game.
 - Marks each slot that is shaky or broken, and says why in one sentence.
 - Tests "the opponent took this" and shows every later game that changes.
+- Shows which champions a real opponent has picked before the game your plan saves them for, with counts.
 - Offers candidate swaps: champions the player rated ready, tested against the whole series so no other game gets worse.
 - Gives each player a private link to rate their own champions. The coach sees every answer, and players can't see each other's.
 - Turns the plan into a short practice list for each player.

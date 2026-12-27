@@ -7,7 +7,7 @@
 - [x] 5. Player check-in on a phone.
   - [x] The server behind it, and the links on the coach's board
   - [x] The form, built with Junie from `docs/JUNIE_CHECKIN.md`
-- [ ] 6. Opponent habits on the board. AI brief only if there is time.
+- [x] 6. Opponent habits on the board. (AI brief only if there is time.)
 - [ ] 7. Deploy, then test the coach link and one player link on a real phone.
 - [ ] 8. README, methodology, JetBrains write-up, submission text, video under 3 minutes.
 

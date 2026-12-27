@@ -9,6 +9,7 @@ A log of what really happened, kept as the build goes on.
 | Dec 27, 2026 | Claude Code, in a cloud session | Wrote the check-in server, its privacy tests, the players' links on the board, and the brief for Junie |
 | Dec 27, 2026 | Junie in WebStorm, on JetBrains AI Ultimate | Built the player's check-in form, its logic and 8 tests from [our brief](JUNIE_CHECKIN.md) in 5 minutes. All 55 tests passed when it finished |
 | Dec 27, 2026 | Claude Code, in a cloud session | Reviewed Junie's form in a real browser, which Junie couldn't do, and fixed what it found |
+| Dec 27, 2026 | Claude Code, in a cloud session | Put the opponent's habits on the board |
 
 ## What the review of Junie's form found
 

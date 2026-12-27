@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import data from "../src/data/public-series.json";
 import champions from "../src/data/champions.json";
 import { sampleSeries } from "../src/data/sample";
-import { habits, pickedBefore, seriesOf, threats, type PublicData, type PublicSeries } from "../src/habits";
+import { habits, opponents, pickedBefore, seriesOf, threats, type PublicData, type PublicSeries } from "../src/habits";
 import { ROLES, evaluate, type Game, type Ratings, type Slot } from "../src/rules";
 import { game, series } from "./helpers";
 
@@ -60,9 +60,21 @@ describe("opponent habits", () => {
   it("puts the planned champion the opponent most often takes earlier first", () => {
     const plan = series(game(1), game(2, { top: { pick: "G", backup: "A" } }), game(3, { mid: { pick: "Q" } }));
     expect(threats(plan, "Rival", past, 2)).toEqual([
-      { champion: "A", times: 2, outOf: 2, game: 1, role: "top", backup: true },
-      { champion: "G", times: 1, outOf: 2, game: 1, role: "top", backup: false },
+      { champion: "A", times: 2, outOf: 2, game: 1, role: "top", backup: true, usually: 0 },
+      { champion: "G", times: 1, outOf: 2, game: 1, role: "top", backup: false, usually: 0 },
     ]);
+  });
+
+  it("lists each champion once, and says when the opponent usually picks it", () => {
+    const plan = series(game(1), game(2, { top: { pick: "Q", backup: "F" } }), game(3, { mid: { pick: "F" } }));
+    expect(threats(plan, "Rival", past, 1)).toEqual([
+      { champion: "F", times: 1, outOf: 1, game: 2, role: "mid", backup: false, usually: 1 },
+    ]);
+  });
+
+  it("offers only teams with enough series, and never our own", () => {
+    expect(opponents("Alpha", past, 2)).toEqual(["Rival", "Zed"]);
+    expect(opponents("Alpha", past, 3)).toEqual([]);
   });
 
   it("leaves out games the opponent has reached fewer than five times", () => {
