@@ -479,3 +479,178 @@ footer {
     transition: none;
   }
 }
+
+/* Player check-in */
+.checkin {
+  max-width: 720px;
+  padding-block: 16px 32px;
+}
+
+.checkin h1 {
+  margin-top: 16px;
+}
+
+.checkin-match,
+.checkin-private,
+.checkin-count {
+  margin-top: 8px;
+}
+
+.checkin-section {
+  margin-top: 28px;
+}
+
+.checkin-ratings {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.checkin-rating {
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.checkin-rating legend {
+  max-width: 100%;
+  padding-right: 8px;
+  font-weight: 650;
+}
+
+.checkin-rating legend small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--soft);
+}
+
+.checkin-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.checkin-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.checkin-choice input {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+.checkin-choice span {
+  overflow-wrap: anywhere;
+}
+
+.checkin-add {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.checkin-add > label {
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.checkin-add-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.checkin-add-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid oklch(0.68 0.02 var(--hue));
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.checkin button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.checkin button:hover {
+  border-color: var(--accent);
+}
+
+.checkin-extras {
+  padding: 0;
+  list-style: none;
+}
+
+.checkin-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.checkin-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 20px;
+  padding-block: 12px max(12px, env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+
+.checkin-save button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.checkin-save .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.checkin-save .primary:hover {
+  background: var(--accent-dark);
+}
+
+.checkin-save .primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.checkin-status,
+.checkin-sample {
+  margin-top: 12px;
+}
+
+.checkin-sample {
+  color: var(--soft);
+}
+
+.checkin-error {
+  margin-top: 8px;
+  color: var(--broken);
+}
