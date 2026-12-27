@@ -1,6 +1,7 @@
 import { MAX_RATINGS, type Asked, type CheckInView } from "../checkin/api";
 import champions from "../data/champions.json";
 import type { Rating } from "../rules";
+import { gameName, list } from "./words";
 
 export type FormRatings = Record<string, Rating>;
 
@@ -20,6 +21,16 @@ export function formFrom(view: Pick<CheckInView, "ratings" | "answeredAt">): For
     saving: false,
     error: null,
   };
+}
+
+/** Picks come first, so "backup" can't seem to cover them too. */
+export function whereUsed({ uses }: Asked): string {
+  const games = (backup: boolean) =>
+    list(uses.filter((use) => use.backup === backup).map((use) => gameName(use.game)));
+  const picks = games(false);
+  const backups = games(true);
+  if (!picks) return `Backup in ${backups}`;
+  return backups ? `${picks}, and backup in ${backups}` : picks;
 }
 
 export function ratedCount(asked: Asked[], ratings: FormRatings): number {

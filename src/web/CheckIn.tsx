@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import type { Asked } from "../checkin/api";
 import champions from "../data/champions.json";
 import type { Rating } from "../rules";
 import { RiotNotice } from "./RiotNotice";
@@ -14,9 +13,10 @@ import {
   ratedCount,
   removeChampion,
   saveFailed,
+  whereUsed,
   type FormState,
 } from "./checkin-form";
-import { gameName, list, roleName } from "./words";
+import { roleName } from "./words";
 
 const choices: { value: Rating; label: string }[] = [
   { value: "ready", label: "Ready" },
@@ -30,13 +30,6 @@ function errorMessage(error: unknown): string {
 
 function ratingName(rating: Rating): string {
   return choices.find((choice) => choice.value === rating)!.label;
-}
-
-function locationText(asked: Asked): string {
-  const locations = asked.uses.map(({ game, backup }) =>
-    backup ? `backup in ${gameName(game)}` : gameName(game),
-  );
-  return `Plan uses ${list(locations)}.`;
 }
 
 function savedText(answeredAt: string): string {
@@ -56,6 +49,7 @@ export function CheckIn({ token }: { token: string }) {
   const [addError, setAddError] = useState<string | null>(null);
 
   useEffect(() => {
+    document.title = "Ready Check: player check-in";
     let active = true;
     setLoadedToken(null);
     setView(null);
@@ -133,21 +127,18 @@ export function CheckIn({ token }: { token: string }) {
       <main className="checkin">
         <h1>Player check-in</h1>
         <p className="checkin-match">
-          Playing for {view.us} as {roleName[view.role]} against {view.opponent}.
+          You're playing {roleName[view.role].toLowerCase()} for {view.us} against {view.opponent}.
         </p>
         <p className="checkin-private">Your coach sees your answers. Other players don't.</p>
 
         <section className="checkin-section" aria-labelledby={`${id}-ratings-heading`}>
           <h2 id={`${id}-ratings-heading`}>Champions to rate</h2>
-          <p className="checkin-count">
-            {ratedCount(view.asked, form.ratings)} of {view.asked.length} rated
-          </p>
           <div className="checkin-ratings">
             {view.asked.map((asked, index) => (
               <fieldset className="checkin-rating" key={asked.champion}>
                 <legend>
                   {asked.champion}
-                  <small>{locationText(asked)}</small>
+                  <small>{whereUsed(asked)}</small>
                 </legend>
                 <div className="checkin-choices">
                   {choices.map((choice) => (
@@ -210,6 +201,7 @@ export function CheckIn({ token }: { token: string }) {
                   </span>
                   <button
                     type="button"
+                    aria-label={`Remove ${champion}`}
                     onClick={() =>
                       setForm((current) =>
                         current
@@ -226,23 +218,29 @@ export function CheckIn({ token }: { token: string }) {
           )}
         </section>
 
+        {/* Stays on screen, so the player sees the result of a save wherever they are. */}
         <div className="checkin-save">
+          {form.error && (
+            <p className="checkin-error" role="alert">
+              {form.error}
+            </p>
+          )}
+          <p className="checkin-status">
+            <strong>
+              {ratedCount(view.asked, form.ratings)} of {view.asked.length} rated
+            </strong>
+            <span role="status">
+              {isDirty(form)
+                ? "Unsaved changes"
+                : form.answeredAt
+                  ? savedText(form.answeredAt)
+                  : "Not saved yet"}
+            </span>
+          </p>
           <button type="button" className="primary" disabled={form.saving} onClick={() => void save()}>
             {form.saving ? "Saving…" : "Save answers"}
           </button>
         </div>
-        {form.error && (
-          <p className="checkin-error" role="alert">
-            {form.error}
-          </p>
-        )}
-        <p className="checkin-status" role="status" aria-live="polite">
-          {isDirty(form)
-            ? "Unsaved changes."
-            : form.answeredAt
-              ? savedText(form.answeredAt)
-              : "Not saved yet."}
-        </p>
         <p className="checkin-sample">Sample plan, made up for this demo</p>
       </main>
       <RiotNotice />

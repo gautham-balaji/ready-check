@@ -4,9 +4,9 @@
 - [x] 2. Rule engine with tests: picks, bans, backups, "opponent took this", candidate swaps, practice list.
 - [x] 3. Public data: Leaguepedia series (100 or more), opponent habits by game number, champion list from Data Dragon.
 - [x] 4. Coach board on the sample series, with weak-spot flags.
-- [ ] 5. Player check-in on a phone.
+- [x] 5. Player check-in on a phone.
   - [x] The server behind it, and the links on the coach's board
-  - [ ] The form, built with Junie from `docs/JUNIE_CHECKIN.md`
+  - [x] The form, built with Junie from `docs/JUNIE_CHECKIN.md`
 - [ ] 6. Opponent habits on the board. AI brief only if there is time.
 - [ ] 7. Deploy, then test the coach link and one player link on a real phone.
 - [ ] 8. README, methodology, JetBrains write-up, submission text, video under 3 minutes.

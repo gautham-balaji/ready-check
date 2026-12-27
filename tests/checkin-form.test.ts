@@ -10,6 +10,7 @@ import {
   ratedCount,
   removeChampion,
   saveFailed,
+  whereUsed,
 } from "../src/web/checkin-form";
 
 const asked: Asked[] = [
@@ -19,6 +20,15 @@ const asked: Asked[] = [
 ];
 
 describe("player check-in form", () => {
+  it("never makes a planned pick read like a backup", () => {
+    const where = (...uses: Asked["uses"]) => whereUsed({ champion: "Viktor", uses });
+    const pick = (game: number) => ({ game, backup: false });
+    const backup = (game: number) => ({ game, backup: true });
+    expect(where(backup(1), pick(3))).toBe("Game 4, and backup in Game 2");
+    expect(where(pick(0))).toBe("Game 1");
+    expect(where(backup(0), backup(2))).toBe("Backup in Game 1 and Game 3");
+  });
+
   it("leaves unanswered champions unselected and counts only asked ratings", () => {
     const form = formFrom({ ratings: { Shen: "practice" }, answeredAt: null });
 
