@@ -11,7 +11,11 @@
 - [ ] 7. Deploy and test.
   - [x] Put it online and test both links in a browser: https://ready-check.gautham-balaji.workers.dev
   - [ ] Test the coach link and one player link on a real phone
-- [ ] 8. README, methodology, JetBrains write-up, submission text, video under 3 minutes.
+- [ ] 8. Everything the submission needs.
+  - [x] First drafts of the README, the methodology and the AI workflow story
+  - [ ] Pictures, the video link, and Gautham's own words in the AI workflow story
+  - [ ] Submission text on Devpost
+  - [ ] Video under 3 minutes, public on YouTube
 
 ## Test groups
 
