@@ -73,7 +73,7 @@ About one late pick in four was a champion that the player's record in this data
 
 **Answers stay private.** `tests/server.test.ts` runs the real server code on a local copy of the database. One player's link never shows or changes another player's ratings, even when the request names the other role. It doesn't open the coach's board, and the database holds nothing that would open a link. Breaking the server on purpose in six different ways made these tests fail each time.
 
-**The public data agrees with the official data.** The 94 LCS series were compared with the GRID data on a local machine. 67 of them are in both sources, and all 188 of their games match: the same ten champions, split between the teams the same way, with the same game number. The other 27, all from the summer split, aren't in the GRID starter set, so they couldn't be checked.
+**The public data agrees with the official data.** The 94 LCS series were compared with a private copy of the GRID data, which is in neither this repository nor the live site. 67 of them are in both sources, and all 188 of their games match: the same ten champions, split between the teams the same way, with the same game number. The other 27, all from the summer split, aren't in the GRID starter set, so they couldn't be checked.
 
 ## What hasn't been tested
 
